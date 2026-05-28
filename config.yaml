@@ -1,0 +1,73 @@
+# watgbridge Konfiguration
+# Dokumentation: https://github.com/wppconnect-team/watgbridge
+#
+# ANLEITUNG:
+#   1. Alle Felder mit <PLACEHOLDER> durch echte Werte ersetzen
+#   2. Telegram Bot Token von @BotFather holen
+#   3. WhatsApp wird beim ersten Start per QR-Code verknüpft
+
+telegram:
+  # Token vom Telegram BotFather (@BotFather → /newbot)
+  token: "<TELEGRAM_BOT_TOKEN>"
+
+  # Deine Telegram User-ID (von @userinfobot)
+  owner_id: <TELEGRAM_OWNER_ID>
+
+  # Optional: Telegram Gruppe/Kanal-ID für Logs (0 = deaktiviert)
+  log_chat_id: 0
+
+whatsapp:
+  # Gerätename der in WhatsApp angezeigt wird
+  device_name: "watgbridge"
+
+  # Proxy für WhatsApp-Verbindung (leer lassen wenn nicht benötigt)
+  # proxy: "socks5://user:pass@host:port"
+
+  # Automatisch wieder verbinden bei Verbindungsabbruch
+  auto_reconnect: true
+
+  # Wiederverbindungsversuche (0 = unbegrenzt)
+  reconnect_retries: 0
+
+  # Wartezeit zwischen Wiederverbindungsversuchen (Sekunden)
+  reconnect_delay: 5
+
+storage:
+  # Pfad zur SQLite-Datenbank (relativ zum Arbeitsverzeichnis)
+  db_path: "./data/watgbridge.db"
+
+bridge:
+  # Nachrichten von WhatsApp nach Telegram weiterleiten
+  whatsapp_to_telegram: true
+
+  # Nachrichten von Telegram nach WhatsApp weiterleiten
+  telegram_to_whatsapp: true
+
+  # Medien (Bilder, Videos, Dokumente) weiterleiten
+  forward_media: true
+
+  # Maximale Dateigröße für Medien in MB (Telegram-Limit: 50 MB)
+  max_media_size_mb: 50
+
+  # Statusnachrichten (WhatsApp Status/Stories) weiterleiten
+  forward_status: false
+
+  # Gruppen-Nachrichten weiterleiten
+  forward_groups: true
+
+  # Nur Nachrichten von bekannten Kontakten weiterleiten
+  # (verhindert Spam von unbekannten Nummern)
+  only_known_contacts: false
+
+  # Nachrichten mit Zeitstempel versehen
+  add_timestamp: false
+
+  # Format für Absenderinfo: "Name", "number", "both"
+  sender_format: "both"
+
+logging:
+  # Log-Level: "debug", "info", "warn", "error"
+  level: "info"
+
+  # Log-Datei (leer = nur stdout)
+  file: ""

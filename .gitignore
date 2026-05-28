@@ -1,0 +1,5 @@
+# Datenbank und Sessions – nie committen
+data/
+
+# Lokale Konfiguration mit echten Tokens
+config.local.yaml
